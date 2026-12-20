@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mail öffnen</title>
+<style>body{margin:0;font:17px/1.5 -apple-system,system-ui,sans-serif;background:#f4f3ef;color:#111;display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px;box-sizing:border-box}a{display:inline-block;margin-top:14px;padding:12px 20px;border:1px solid #111;color:#111;text-decoration:none}</style>
+</head><body><main><p id="t">Öffne Apple Mail …</p><a id="l" href="#" hidden>In Apple Mail öffnen</a></main>
+<script>
+{
+// Die Mail-Kennung steht hinter #. Dieser Teil der Adresse wird nie an einen Server gesendet.
+const id=decodeURIComponent(location.hash.slice(1));
+if(/^[^<>\s]+@[^<>\s]+$/.test(id)){
+  const u='message://%3C'+id.replace(/[^\w.@+\-=$]/g,encodeURIComponent)+'%3E';
+  const l=document.getElementById('l');l.href=u;l.hidden=false;
+  location.href=u;
+}else document.getElementById('t').textContent='Keine Mail-Kennung im Link.';
+}
+</script></body></html>
